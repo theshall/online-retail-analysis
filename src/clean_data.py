@@ -43,7 +43,7 @@ df["customer_id"] = customer_numbers.map(
 )
 df["invoice_status"] = (
     df["invoice_no"].str.upper().str.startswith("C")
-    .map({True: "cancelled", False: "sale"})
+.map({True: "cancelled", False: "sale"})
 )
 df["line_total"] = df["quantity"] * df["unit_price"]
 OUT_FILE.parent.mkdir(parents=True, exist_ok=True)
